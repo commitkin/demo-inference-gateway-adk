@@ -1,0 +1,48 @@
+Independent local controls for Inference Gateway ADK v0.34.2
+ADK 32d5cc0cbc82a22f9f05895e8d513482357aaf76, server tree 49487361eddd2a7df2013d4e0ba339b3978bde46
+Same server tree at df8000465dac891abc8d4f15ba2f49b07287a685, parent of ADK #444
+Fix 0009ec09043c0f7abc3c3fded1f39036a9c7d6f4 https://github.com/inference-gateway/adk/pull/444
+SDK ff2c8e7b6fa1747debde2748ae189e446ff378a1, packaged offline with Commitkin's Go suite
+golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+Linux amd64, no network. Original ADK root module except for the fixed runtime v1.9.0 and completed go.sum used in the demo.
+Local working copies retain ancillary ADK files outside the tested packages. Both controls use the same SDK ZIP as the production candidate.
+The line 382 counts the main module, replaced SDK and 380 other modules.
+
+1. go build ./server, applying only the four changed lines in server/agent_streamable.go
+git diff df8000465dac 0009ec09043c -- server/agent_streamable.go
+Patch SHA-256 c2dd211668351645dfcc187cc143d8d00afa774abbd6c16d20f751936f0bfe0d
+go version go1.27.5 linux/amd64
+github.com/inference-gateway/sdk /tmp/commitkin-go-target
+github.com/inference-gateway/adk/server /work/server
+github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+github.com/oapi-codegen/runtime v1.9.0
+39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06  /inputs/change.zip
+caccb17518c3e507dde44eefefd2d643503c4344c5b9b69b791f23220c972cdd  /tmp/commitkin-go-target/generated_types.go
+c4261c09bbcd084d464bea38f788e01716e99d39640e5b54012a21cd6ea99031  server/agent_streamable.go
+0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+382
+go build ./server
+Build exit 0
+
+2. go test ./server with Commitkin's Go helper (JSON events, -count=1) followed by go build ./server
+In addition to the four production lines, this applies only #444's five server test files to compile the test binary.
+This includes pointer fixtures and the matching read in agent_llm_client_test.go.
+git diff df8000465dac 0009ec09043c -- 'server/*_test.go'
+Patch SHA-256 f5938570d3e63c741e1d1e451c0e6627916bfbf86d5886bd027ebb18ed049c3d
+Resulting server tree 911359e914c100ac53312eaa8dc38dbb9bd22fdc
+go version go1.27.5 linux/amd64
+github.com/inference-gateway/sdk /tmp/commitkin-go-target
+github.com/inference-gateway/adk/server /work/server
+github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+github.com/oapi-codegen/runtime v1.9.0
+39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06  /inputs/change.zip
+caccb17518c3e507dde44eefefd2d643503c4344c5b9b69b791f23220c972cdd  /tmp/commitkin-go-target/generated_types.go
+c4261c09bbcd084d464bea38f788e01716e99d39640e5b54012a21cd6ea99031  server/agent_streamable.go
+0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+382
+COMMITKIN_PACKAGE {"artifact":"39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06","dependencies":"13a25f5beccf09102d61807a0c18764ff7e0cd6aa41820790691e4b263833381","installed":"39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06","selected_version":"v1.43.1"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":438,"Failures":null}
+Test exit 0
+go build ./server
+Build exit 0

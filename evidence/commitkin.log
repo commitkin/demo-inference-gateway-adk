@@ -1,0 +1,109 @@
+Production Commitkin GitHub App 2043789
+https://github.com/commitkin/demo-inference-gateway-sdk/pull/1/checks?check_run_id=151638535808
+Comparison 01a27482-0294-75b7-9f02-4392f51aef4c
+Consumer workflow https://github.com/commitkin/demo-inference-gateway-adk/actions/runs/49285428411
+Execution 01a27482-4485-7c27-a287-c016e65b13b2, Commitkin runner 1.0.2
+Base b0c28e24a15bd3c68dd018996394a184546ce9a6 = SDK 996dcd614cd96ff4199eaede2a6609f3b75962e1 without .github
+Head f9752d5b91ebfd86d4ebd4125a6a9dac30c0f1bc = SDK ff2c8e7b6fa1747debde2748ae189e446ff378a1 without .github
+Proposed merge c4260fcdaeb9e7da343f6df9840a3948eb2ce0d7 shares the head tree b3ad6792220b0789701e0239093698a0070a4156
+Consumer 67b8275a7ff809ef89e6351f798664d0dbbe1b57 = client, types and server from ADK 32d5cc0cbc82a22f9f05895e8d513482357aaf76
+Unmodified server tree 49487361eddd2a7df2013d4e0ba339b3978bde46
+Both SDK revisions require oapi-codegen/runtime v1.9.0. The demo pins it and completes go.sum with go mod download all.
+SDK v1.43.1 is ADK's original requirement. The temporary replacement selects the extracted module ZIP.
+The line 382 counts the main module, replaced SDK and 380 other modules. Compare the dependencies hashes for those 380.
+golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+go test ./server (Commitkin adds -mod=readonly -json -count=1)
+
+Selected workflow lines in UTC order, base then candidate and fresh retry
+2026-12-14T12:24:06.2778412Z Digest: sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+2026-12-14T12:25:04.1121398Z go version go1.27.5 linux/amd64
+2026-12-14T12:25:04.4659356Z github.com/inference-gateway/sdk /tmp/commitkin-go-target
+2026-12-14T12:25:04.4659936Z github.com/inference-gateway/adk/server /work/server
+2026-12-14T12:25:04.4722888Z github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+2026-12-14T12:25:04.4723500Z github.com/oapi-codegen/runtime v1.9.0
+2026-12-14T12:25:04.4738611Z dee9ef1081bdb90d04f145d4c79b0f46459a91e38f9ee364ee242f0c5af69d52  /inputs/change.zip
+2026-12-14T12:25:04.4762197Z 3406be190c4582a7a245b493d0bafd5da7cac7d59d91f0061b9722f825a1d675  /tmp/commitkin-go-target/generated_types.go
+2026-12-14T12:25:04.4763144Z d7564674c8be70b42b88b37a81d6e6790492ce710bd8343dd5736be6d4c87e99  server/agent_streamable.go
+2026-12-14T12:25:04.4763900Z 0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+2026-12-14T12:25:04.4977610Z 382
+2026-12-14T12:25:08.3175292Z COMMITKIN_PACKAGE {"artifact":"dee9ef1081bdb90d04f145d4c79b0f46459a91e38f9ee364ee242f0c5af69d52","dependencies":"13a25f5beccf09102d61807a0c18764ff7e0cd6aa41820790691e4b263833381","installed":"dee9ef1081bdb90d04f145d4c79b0f46459a91e38f9ee364ee242f0c5af69d52","selected_version":"v1.43.1"}
+2026-12-14T12:25:08.3177009Z COMMITKIN_TEST_START
+2026-12-14T12:25:48.2836593Z COMMITKIN_RESULTS {"Passed":438,"Failures":null}
+2026-12-14T12:25:52.8590906Z go version go1.27.5 linux/amd64
+2026-12-14T12:25:53.2196282Z github.com/inference-gateway/sdk /tmp/commitkin-go-target
+2026-12-14T12:25:53.2197086Z github.com/inference-gateway/adk/server /work/server
+2026-12-14T12:25:53.2276021Z github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+2026-12-14T12:25:53.2276549Z github.com/oapi-codegen/runtime v1.9.0
+2026-12-14T12:25:53.2291104Z 39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06  /inputs/change.zip
+2026-12-14T12:25:53.2298420Z caccb17518c3e507dde44eefefd2d643503c4344c5b9b69b791f23220c972cdd  /tmp/commitkin-go-target/generated_types.go
+2026-12-14T12:25:53.2300393Z d7564674c8be70b42b88b37a81d6e6790492ce710bd8343dd5736be6d4c87e99  server/agent_streamable.go
+2026-12-14T12:25:53.2302102Z 0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+2026-12-14T12:25:53.2520954Z 382
+2026-12-14T12:25:57.0529484Z COMMITKIN_PACKAGE {"artifact":"39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06","dependencies":"13a25f5beccf09102d61807a0c18764ff7e0cd6aa41820790691e4b263833381","installed":"39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06","selected_version":"v1.43.1"}
+2026-12-14T12:25:57.0531026Z COMMITKIN_TEST_START
+2026-12-14T12:26:31.3075976Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/inference-gateway/adk/server · server/agent_streamable.go:267:33: invalid operation: choice.Delta.Content != \"\" (mismatched types *string and untyped string) | server/agent_streamable.go:268:7: invalid operation: fullContent += choice.Delta.Content (mismatched types string and *string) | server/agent_streamable.go:272:39: cannot use choice.Delta.Content (variable of type *string) as string value in argument to types.NewTextPart | server/agent_streamable.go:318:32: invalid operation: choice.FinishReason != \"\" (mismatched types *\"github.com/inference-gateway/sdk\".FinishReason and untyped string) | server/usage_metadata_integration_test.go:106:17: cannot use \"I'm here to help!\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:115:17: cannot use \"\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:117:21: cannot use \"stop\" (untyped string constant) as *\"github.com/inference-gateway/sdk\".FinishReason value in struct literal | server/usage_metadata_integration_test.go:117:21: too many errors | server/usage_metadata_integration_test.go:29:17: cannot use \"Hello! I can help you.\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:38:17: cannot use \"\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:40:21: cannot use \"stop\" (untyped string constant) as *\"github.com/inference-gateway/sdk\".FinishReason value in struct literal"]}
+2026-12-14T12:26:34.8105550Z go version go1.27.5 linux/amd64
+2026-12-14T12:26:35.1571511Z github.com/inference-gateway/sdk /tmp/commitkin-go-target
+2026-12-14T12:26:35.1572091Z github.com/inference-gateway/adk/server /work/server
+2026-12-14T12:26:35.1650538Z github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+2026-12-14T12:26:35.1651218Z github.com/oapi-codegen/runtime v1.9.0
+2026-12-14T12:26:35.1677829Z 39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06  /inputs/change.zip
+2026-12-14T12:26:35.1679243Z caccb17518c3e507dde44eefefd2d643503c4344c5b9b69b791f23220c972cdd  /tmp/commitkin-go-target/generated_types.go
+2026-12-14T12:26:35.1680877Z d7564674c8be70b42b88b37a81d6e6790492ce710bd8343dd5736be6d4c87e99  server/agent_streamable.go
+2026-12-14T12:26:35.1684204Z 0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+2026-12-14T12:26:35.1902018Z 382
+2026-12-14T12:26:38.9389362Z COMMITKIN_PACKAGE {"artifact":"39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06","dependencies":"13a25f5beccf09102d61807a0c18764ff7e0cd6aa41820790691e4b263833381","installed":"39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06","selected_version":"v1.43.1"}
+2026-12-14T12:26:38.9391164Z COMMITKIN_TEST_START
+2026-12-14T12:27:13.1906235Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/inference-gateway/adk/server · server/agent_streamable.go:267:33: invalid operation: choice.Delta.Content != \"\" (mismatched types *string and untyped string) | server/agent_streamable.go:268:7: invalid operation: fullContent += choice.Delta.Content (mismatched types string and *string) | server/agent_streamable.go:272:39: cannot use choice.Delta.Content (variable of type *string) as string value in argument to types.NewTextPart | server/agent_streamable.go:318:32: invalid operation: choice.FinishReason != \"\" (mismatched types *\"github.com/inference-gateway/sdk\".FinishReason and untyped string) | server/usage_metadata_integration_test.go:106:17: cannot use \"I'm here to help!\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:115:17: cannot use \"\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:117:21: cannot use \"stop\" (untyped string constant) as *\"github.com/inference-gateway/sdk\".FinishReason value in struct literal | server/usage_metadata_integration_test.go:117:21: too many errors | server/usage_metadata_integration_test.go:29:17: cannot use \"Hello! I can help you.\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:38:17: cannot use \"\" (untyped string constant) as *string value in struct literal | server/usage_metadata_integration_test.go:40:21: cannot use \"stop\" (untyped string constant) as *\"github.com/inference-gateway/sdk\".FinishReason value in struct literal"]}
+
+Local offline go build ./server, base
+go version go1.27.5 linux/amd64
+github.com/inference-gateway/sdk /tmp/commitkin-go-target
+github.com/inference-gateway/adk/server /work/server
+github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+github.com/oapi-codegen/runtime v1.9.0
+dee9ef1081bdb90d04f145d4c79b0f46459a91e38f9ee364ee242f0c5af69d52  /inputs/change.zip
+3406be190c4582a7a245b493d0bafd5da7cac7d59d91f0061b9722f825a1d675  /tmp/commitkin-go-target/generated_types.go
+d7564674c8be70b42b88b37a81d6e6790492ce710bd8343dd5736be6d4c87e99  server/agent_streamable.go
+0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+382
+go build ./server
+Build exit 0
+
+Local offline go build ./server, candidate
+go version go1.27.5 linux/amd64
+github.com/inference-gateway/sdk /tmp/commitkin-go-target
+github.com/inference-gateway/adk/server /work/server
+github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+github.com/oapi-codegen/runtime v1.9.0
+39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06  /inputs/change.zip
+caccb17518c3e507dde44eefefd2d643503c4344c5b9b69b791f23220c972cdd  /tmp/commitkin-go-target/generated_types.go
+d7564674c8be70b42b88b37a81d6e6790492ce710bd8343dd5736be6d4c87e99  server/agent_streamable.go
+0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+382
+go build ./server
+# github.com/inference-gateway/adk/server
+server/agent_streamable.go:267:33: invalid operation: choice.Delta.Content != "" (mismatched types *string and untyped string)
+server/agent_streamable.go:268:7: invalid operation: fullContent += choice.Delta.Content (mismatched types string and *string)
+server/agent_streamable.go:272:39: cannot use choice.Delta.Content (variable of type *string) as string value in argument to types.NewTextPart
+server/agent_streamable.go:318:32: invalid operation: choice.FinishReason != "" (mismatched types *"github.com/inference-gateway/sdk".FinishReason and untyped string)
+Build exit 1
+
+Local offline go build ./server, retry
+go version go1.27.5 linux/amd64
+github.com/inference-gateway/sdk /tmp/commitkin-go-target
+github.com/inference-gateway/adk/server /work/server
+github.com/inference-gateway/sdk v1.43.1 => /tmp/commitkin-go-target
+github.com/oapi-codegen/runtime v1.9.0
+39ffb2089c0c37523e5a8850cd364e0b1a678f5c76f09714c413ad2d19ca3d06  /inputs/change.zip
+caccb17518c3e507dde44eefefd2d643503c4344c5b9b69b791f23220c972cdd  /tmp/commitkin-go-target/generated_types.go
+d7564674c8be70b42b88b37a81d6e6790492ce710bd8343dd5736be6d4c87e99  server/agent_streamable.go
+0fdc96e24ce506cad7ba3fb3ee678974822635266b8e439a2888dc1a13a529ea  go.sum
+382
+go build ./server
+# github.com/inference-gateway/adk/server
+server/agent_streamable.go:267:33: invalid operation: choice.Delta.Content != "" (mismatched types *string and untyped string)
+server/agent_streamable.go:268:7: invalid operation: fullContent += choice.Delta.Content (mismatched types string and *string)
+server/agent_streamable.go:272:39: cannot use choice.Delta.Content (variable of type *string) as string value in argument to types.NewTextPart
+server/agent_streamable.go:318:32: invalid operation: choice.FinishReason != "" (mismatched types *"github.com/inference-gateway/sdk".FinishReason and untyped string)
+Build exit 1
